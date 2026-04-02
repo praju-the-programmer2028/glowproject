@@ -1,0 +1,39 @@
+// Alternating glowing RGB LEDs
+// Red → Pin 9 | Green → Pin 10 | Blue → Pin 11
+
+const int redPin   = 9;
+const int greenPin = 10;
+const int bluePin  = 11;
+
+const int glowSteps = 50;    // smoothness of fade
+const int glowDelay = 8;     // ms between each brightness step
+const int holdTime  = 200;   // ms to hold at full brightness
+
+void glowLED(int pin) {
+  // Fade in
+  for (int i = 0; i <= 255; i += (255 / glowSteps)) {
+    analogWrite(pin, i);
+    delay(glowDelay);
+  }
+  analogWrite(pin, 255);
+  delay(holdTime);
+
+  // Fade out
+  for (int i = 255; i >= 0; i -= (255 / glowSteps)) {
+    analogWrite(pin, i);
+    delay(glowDelay);
+  }
+  analogWrite(pin, 0);
+}
+
+void setup() {
+  pinMode(redPin,   OUTPUT);
+  pinMode(greenPin, OUTPUT);
+  pinMode(bluePin,  OUTPUT);
+}
+
+void loop() {
+  glowLED(redPin);
+  glowLED(greenPin);
+  glowLED(bluePin);
+}
